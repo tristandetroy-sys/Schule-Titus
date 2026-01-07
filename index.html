@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* TRMNL Standard-Maße und 2-bit Optimierung */
+    body {
+      width: 800px;
+      height: 480px;
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      font-family: 'Inter', 'Helvetica', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #000000;
+    }
+
+    .container {
+      width: 90%;
+    }
+
+    /* 4 Graustufen Palette für E-Ink */
+    .black { color: #000000; }
+    .dark-gray { color: #555555; }
+    .light-gray { color: #AAAAAA; }
+
+    .icon {
+      font-size: 120px;
+      margin-bottom: 20px;
+    }
+
+    .text {
+      font-size: 64px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .subtext {
+      font-size: 32px;
+      margin-top: 20px;
+      color: #555555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="content">
+    </div>
+
+  <script>
+    const content = document.getElementById('content');
+    const day = new Date().getDay(); // 0=So, 1=Mo, 2=Di, 3=Mi...
+
+    if (day === 2) { // Dienstag
+      content.innerHTML = `
+        <div class="icon">👟⚽</div>
+        <div class="text black">SPORTZEUG!</div>
+        <div class="subtext dark-gray">Heute ist Dienstag</div>
+      `;
+    } else if (day === 3) { // Mittwoch
+      content.innerHTML = `
+        <div class="icon">📚🏊‍♂️</div>
+        <div class="text black">BÜCHEREI & SCHWIMMEN</div>
+        <div class="subtext dark-gray">Nicht vergessen!</div>
+      `;
+    } else {
+      content.innerHTML = `
+        <div class="icon">🏠</div>
+        <div class="text light-gray">Normaler Schultag</div>
+        <div class="subtext light-gray">Keine besonderen Extras</div>
+      `;
+    }
+  </script>
+</body>
+</html>
